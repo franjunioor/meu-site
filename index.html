@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Francisco Lima | Especialista em TEF e Desenvolvedor Full-Stack</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#20c997', // Teal/Verde Água
+                        dark: '#121212',    // Fundo Principal
+                        card: '#1f1f1f',    // Fundo Cards
+                        text: '#f0f0f0',    // Texto Principal
+                        muted: '#aaaaaa'    // Texto Secundário
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Globais */
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444444; }
+
+        /* Cursor piscando do Typewriter */
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animação de Fade-in (Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Classe para o Hero aparecer instantaneamente */
+        .hero-reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradiente de Texto */
+        .text-gradient {
+            background: linear-gradient(to right, #20c997, #00bcd4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden bg-dark text-text">
+
+<nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-dark/80 border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold text-gradient">&lt;/&gt;</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Início</a>
+                        <a href="#about" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Sobre</a>
+                        <a href="#skills" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        
+                        <a href="#services" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">O que faço</a>
+                        
+                        <a href="#contact" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Contato</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-card border-t border-white/10" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="mobile-link block hover:bg-white/5 px-3 py-2 rounded-md text-base font-medium">Início</a>
+                <a href="#about" class="mobile-link block hover:bg-white/5 px-3 py-2 rounded-md text-base font-medium">Sobre</a>
+                <a href="#skills" class="mobile-link block hover:bg-white/5 px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                
+                <a href="#services" class="mobile-link block hover:bg-white/5 px-3 py-2 rounded-md text-base font-medium">O que faço</a>
+                
+                <a href="#contact" class="mobile-link block hover:bg-white/5 px-3 py-2 rounded-md text-base font-medium">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="w-full md:w-1/2 text-center md:text-left mb-10 md:mb-0 reveal hero-reveal">
+                <p class="text-primary font-semibold mb-2">Olá, meu nome é</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+                    Francisco Lima
+                </h1>
+           
+                              
+                <p class="text-muted text-lg mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    Ajudo empresas a integrar TEF e meios de pagamento com eficiência. Transformo sistemas de automação comercial em soluções completas e funcionando de verdade.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="bg-primary hover:bg-[#1aa079] text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-primary/30">
+                        Entre em contato
+                    </a>
+                  
+                </div>
+                
+                <div class="mt-8 flex justify-center md:justify-start space-x-6">
+                    <a href="https://github.com/franjunioor" class="text-muted hover:text-white transition-colors text-2xl"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/francisco-j%C3%BAnior-02808222a/" class="text-muted hover:text-cyan-500 transition-colors text-2xl"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:francisco.junior@projetoacbr.com.br" class="text-muted hover:text-primary transition-colors text-2xl"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 flex justify-center reveal hero-reveal">
+                <div class="relative w-64 h-64 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary to-cyan-500 rounded-full blur opacity-30 animate-pulse"></div>
+                    <img src="Gemini_Generated_Image_102z37102z37102z.png" 
+                        alt="Foto de Perfil" 
+                        class="relative w-full h-full object-cover object-top rounded-full border-4 border-card shadow-2xl transform transition hover:scale-105 duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Sobre <span class="text-gradient">Mim</span></h2>
+            
+            <div class="bg-card p-8 rounded-2xl border border-white/5 shadow-xl">
+                <p class="text-muted leading-loose text-lg mb-6">
+                    Presto suporte especializado a desenvolvedores e asseguro que os sistemas de automação comercial estabeleçam comunicação com a TEF House. Validando e garantindo o funcionamento correto das integrações.
+                </p>
+                <p class="text-muted leading-loose text-lg">
+                    Gosto de mergulhar em problemas técnicos, entender a raiz do erro e entregar soluções práticas e funcionais para parceiros e desenvolvedores. Meu dia a dia envolve suporte, homologação, análise de logs, integração e melhoria de fluxos de pagamento.
+                </p>
+                <br>
+                <p class="text-primary font-semibold leading-loose text-lg">
+                    <i class="fas fa-laptop-code text-primary mr-2"></i> Além do suporte especializado, estou ativamente desenvolvendo minhas habilidades em programação e full-stack, aprofundando o conhecimento em JavaScript, TypeScript, React, Node.js, HTML e CSS. Esse conhecimento me permite contribuir com melhorias diretas no código e nos fluxos, elevando a qualidade e a performance das soluções que ofereço.
+                </p>
+                
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 text-center">
+    
+    <div class="p-6 bg-card rounded-2xl border border-white/5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 group">
+        <div class="mb-3 text-primary/50 group-hover:text-primary transition-colors">
+            <i class="fas fa-calendar-check text-2xl"></i>
+        </div>
+        <h3 class="text-4xl font-bold text-white mb-1">4+</h3>
+        <p class="text-sm text-muted uppercase tracking-wider">Anos de Experiência em Meios de Pagamento</p>
+    </div>
+
+    <div class="p-6 bg-card rounded-2xl border border-white/5 hover:border-cyan-400/50 transition-all duration-300 hover:-translate-y-1 group">
+        <div class="mb-3 text-cyan-400/50 group-hover:text-cyan-400 transition-colors">
+            <i class="fas fa-layer-group text-2xl"></i>
+        </div>
+        <h3 class="text-4xl font-bold text-white mb-1">8+</h3>
+        <p class="text-sm text-muted uppercase tracking-wider">Tecnologias Dominadas</p>
+    </div>
+    
+    <div class="p-6 bg-card rounded-2xl border border-white/5 hover:border-teal-400/50 transition-all duration-300 hover:-translate-y-1 group">
+        <div class="mb-3 text-teal-400/50 group-hover:text-teal-400 transition-colors">
+            <i class="fas fa-handshake text-2xl"></i>
+        </div>
+        <h3 class="text-4xl font-bold text-white mb-1">100%</h3>
+        <p class="text-sm text-muted uppercase tracking-wider">Comprometimento</p>
+    </div>
+    
+</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-dark/50 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Minhas <span class="text-gradient">Habilidades</span></h2>
+            <p class="text-center text-muted mb-12">Tecnologias que estou evoluindo constantemente</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+                <div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+                    <i class="fas fa-database text-4xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium">SQL/DB</span>
+                </div>
+                
+                <div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+                    <i class="fab fa-react text-4xl text-cyan-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium">React</span>
+                </div>
+                <div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+                    <i class="fab fa-node-js text-4xl text-green-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium">Node.js</span>
+                </div>
+                <div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+                    <i class="fas fa-file-invoice text-4xl text-blue-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium">TypeScript</span>
+                </div>
+                
+<div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+    <i class="fab fa-js text-4xl text-yellow-400 group-hover:scale-110 transition-transform"></i>
+    <span class="font-medium">JavaScript</span>
+</div>
+
+<div class="group bg-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-2">
+    <i class="fas fa-wind text-4xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+    <span class="font-medium">Tailwind CSS</span>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Como Posso <span class="text-gradient">Ajudar?</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="bg-card p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-cash-register text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Integração TEF</h3>
+                    <p class="text-muted leading-relaxed">
+                        Consultoria e suporte para integração de sistemas com TEF (SiTef, PayGo). Garanto que a comunicação entre o PDV e a adquirente ocorra sem falhas, seguindo os padrões de homologação.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-white/5 hover:border-cyan-400/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-bug text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Análise de Logs & Debug</h3>
+                    <p class="text-muted leading-relaxed">
+                        Especialista em identificar a "raiz do problema". Analiso logs complexos de transações e erros de comunicação, oferecendo diagnósticos precisos para desenvolvedores e parceiros.
+                    </p>
+                </div>
+
+                <div class="bg-card p-8 rounded-2xl border border-white/5 hover:border-purple-500/50 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-2xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Desenvolvimento Full-Stack</h3>
+                    <p class="text-muted leading-relaxed">
+                        Desenvolvimento de soluções completas e modernas, do front-end ao back-end. Foco na criação de interfaces intuitivas e arquiteturas robustas para otimizar processos de automação comercial com alta performance.                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-dark/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Vamos <span class="text-gradient">Conversar?</span></h2>
+            <p class="text-center text-muted mb-12">Entre em contato diretamente pelos canais abaixo</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <a href="https://wa.me/5583987432370" target="_blank" class="group bg-card p-8 rounded-2xl border border-white/5 hover:border-green-500/50 transition-all duration-300 hover:-translate-y-2 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">WhatsApp</h3>
+                    <p class="text-muted text-sm mb-4">Vamos agendar uma conversa rápida?</p>
+                    <span class="text-green-500 font-medium text-sm group-hover:underline">Chamar agora <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/francisco-j%C3%BAnior-02808222a/" target="_blank" class="group bg-card p-8 rounded-2xl border border-white/5 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-2 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-linkedin-in text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">LinkedIn</h3>
+                    <p class="text-muted text-sm mb-4">Conecte-se comigo profissionalmente.</p>
+                    <span class="text-blue-500 font-medium text-sm group-hover:underline">Ver perfil <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+
+                <a href="https://github.com/franjunioor" target="_blank" class="group bg-card p-8 rounded-2xl border border-white/5 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-github text-3xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">GitHub</h3>
+                    <p class="text-muted text-sm mb-4">Veja meus repositórios e códigos.</p>
+                    <span class="text-purple-500 font-medium text-sm group-hover:underline">Acessar <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-muted">Prefere e-mail?</p>
+                <a href="mailto:francisco.junior@projetoacbr.com.br" class="text-primary hover:text-white transition-colors font-medium text-lg">
+                    francisco.junior@projetoacbr.com.br
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-dark border-t border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-muted text-sm text-center md:text-left">
+                © 2025 Francisco Lima. Todos os direitos reservados.
+            </p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/franjunioor" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/francisco-j%C3%BAnior-02808222a/" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:francisco.junior@projetoacbr.com.br" class="text-gray-400 hover:text-white transition-colors"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')){
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+       
+
+        // Animação de Scroll (Fade In)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function checkScroll() {
+            const triggerBottom = window.innerHeight * 0.8;
+
+            revealElements.forEach(box => {
+                const boxTop = box.getBoundingClientRect().top;
+
+                if (boxTop < triggerBottom) {
+                    box.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll);
+    </script>
+</body>
+</html>
